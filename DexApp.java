@@ -1,10 +1,6 @@
 import java.util.ArrayList;
 import java.util.Scanner;
 
-/**
- * DexApp is the main program. It shows the menu, reads the user's
- * choices, and connects the other classes together.
- */
 public class DexApp {
 
     private static final String SAVE_FILE = "pokedex.txt";
@@ -26,7 +22,6 @@ public class DexApp {
         app.run();
     }
 
-    /** Keeps showing the menu until the user chooses Exit. */
     public void run() {
         System.out.println("=== Welcome to the Pokedex ===");
         boolean running = true;
@@ -86,7 +81,6 @@ public class DexApp {
         System.out.println("--------------------------------------");
     }
 
-    /** Builds a starter Pokedex so the program has data right away. */
     public Pokedex makeSampleDex() {
         Pokedex dex = new Pokedex();
         dex.addPokemon(new Pokemon("Bulbasaur", 1, "Grass/Poison", "Overgrow", 45, 49, 49, "Evolves into Ivysaur"));
@@ -102,7 +96,6 @@ public class DexApp {
         return dex;
     }
 
-    // ---------- Menu actions ----------
 
     private void searchByName() {
         System.out.print("Enter a name: ");
@@ -190,7 +183,6 @@ public class DexApp {
         System.out.println(name + " was added to the Pokedex.");
     }
 
-    /** Finds a Pokemon by name, then lets the Pokemon edit itself. */
     public void editEntry() {
         System.out.print("Name of the Pokemon to edit: ");
         Pokemon p = pokedex.findPokemon(input.nextLine());
@@ -230,9 +222,7 @@ public class DexApp {
         }
     }
 
-    // ---------- Helper ----------
 
-    /** Keeps asking until the user types a whole number. */
     private int readInt(String prompt) {
         while (true) {
             System.out.print(prompt);

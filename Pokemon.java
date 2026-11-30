@@ -1,13 +1,7 @@
 import java.util.Scanner;
 
-/**
- * Pokemon holds the information for ONE Pokemon.
- * All data members are private (encapsulation) and are reached through
- * public methods. Pokemon implements DexEntry.
- */
 public class Pokemon implements DexEntry {
 
-    // ---------- Private data members ----------
     private String name;
     private int pokedexNum;
     private String type;
@@ -18,7 +12,6 @@ public class Pokemon implements DexEntry {
     private String evolution;
     private boolean favorite;
 
-    // ---------- Constructor ----------
     public Pokemon(String name, int pokedexNum, String type, String ability,
                    int hp, int attack, int defense, String evolution) {
         this.name = clean(name);
@@ -32,9 +25,6 @@ public class Pokemon implements DexEntry {
         this.favorite = false;
     }
 
-    // ---------- DexEntry methods ----------
-
-    /** Prints a nicely formatted card for this Pokemon. */
     public void displayInfo() {
         System.out.println("----------------------------------");
         System.out.print("#" + pokedexNum + "  " + name);
@@ -51,7 +41,6 @@ public class Pokemon implements DexEntry {
         System.out.println("----------------------------------");
     }
 
-    /** True if the term is in the name, matches the number, or is in the type. */
     public boolean matchesSearch(String term) {
         String t = term.trim().toLowerCase();
         if (t.equals("")) {
@@ -69,7 +58,6 @@ public class Pokemon implements DexEntry {
         return false;
     }
 
-    /** Lets the user change fields. Pressing Enter keeps the old value. */
     public void edit(Scanner input) {
         System.out.println("Editing " + name + " (press Enter to keep the current value)");
 
@@ -104,7 +92,6 @@ public class Pokemon implements DexEntry {
         System.out.println("Entry updated.");
     }
 
-    // ---------- Getters and setters ----------
     public String getName() {
         return name;
     }
@@ -125,15 +112,11 @@ public class Pokemon implements DexEntry {
         this.favorite = favorite;
     }
 
-    // ---------- Saving / loading helpers ----------
-
-    /** Turns this Pokemon into one line of text for the save file. */
     public String toFileString() {
         return name + "|" + pokedexNum + "|" + type + "|" + ability + "|"
                 + hp + "|" + attack + "|" + defense + "|" + evolution + "|" + favorite;
     }
 
-    /** Builds a Pokemon from one line of the save file. Returns null if the line is bad. */
     public static Pokemon fromFileString(String line) {
         String[] parts = line.split("\\|");
         if (parts.length != 9) {
@@ -150,14 +133,10 @@ public class Pokemon implements DexEntry {
         }
     }
 
-    // ---------- Private helpers ----------
-
-    /** The save file uses | between fields, so we do not allow | inside the text. */
     private String clean(String text) {
         return text.replace("|", "/");
     }
 
-    /** Asks for a whole number. Enter (or a bad number) keeps the old value. */
     private int askForNumber(Scanner input, String label, int current) {
         System.out.print(label + " [" + current + "]: ");
         String text = input.nextLine().trim();

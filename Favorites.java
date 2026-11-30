@@ -1,10 +1,5 @@
 import java.util.ArrayList;
 
-/**
- * Favorites keeps the Pokemon the user has marked as favorites.
- * It does not copy Pokemon; it holds references to the same objects
- * that are stored in the Pokedex.
- */
 public class Favorites {
 
     private ArrayList<Pokemon> favoriteList;
@@ -13,7 +8,6 @@ public class Favorites {
         favoriteList = new ArrayList<Pokemon>();
     }
 
-    /** Adds a favorite. Returns false if it was already a favorite. */
     public boolean addFavorite(Pokemon p) {
         if (favoriteList.contains(p)) {
             return false;
@@ -23,7 +17,6 @@ public class Favorites {
         return true;
     }
 
-    /** Removes a favorite. Returns false if it was not a favorite. */
     public boolean removeFavorite(Pokemon p) {
         if (!favoriteList.contains(p)) {
             return false;
@@ -43,7 +36,6 @@ public class Favorites {
         }
     }
 
-    /** Rebuilds the list from a Pokedex (used after loading a file). */
     public void rebuild(Pokedex pokedex) {
         favoriteList.clear();
         ArrayList<DexEntry> entries = pokedex.getAllEntries();
